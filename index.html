@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knurl Games</title>
+<meta name="description" content="Games for grown-ups who never stopped playing. Home of Dungeons &amp; Deadbeats, a pixel-art platformer about the worst bard in the kingdom.">
+<meta property="og:title" content="Knurl Games">
+<meta property="og:description" content="Crude where it's funny. Kind where it counts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://knurlgames.com/">
+<meta property="og:image" content="https://knurlgames.com/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1526">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"Deadbeats 8";src:url("fonts/deadbeats8.ttf") format("truetype");font-display:swap}
+  :root{
+    color-scheme:dark;
+    --night:#1b1526; --sky:#2e2650; --wall:#6e3b4e; --timber:#6d3e28; --timber-lit:#9c623e;
+    --lamp:#ffcf3a; --window:#ee8b3a; --cream:#f6eeda; --soft:#c6b9cc; --red:#d8344c;
+    --paper:#efe6cf; --ink:#1f1b16; --ink-soft:#574d40; --stamp:#b3261e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--night);color:var(--cream);font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+  img{display:block;max-width:100%}
+  .px{image-rendering:pixelated}
+  a{color:var(--lamp)}
+  :focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+  h2,h3{font-family:"Deadbeats 8",monospace;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+  p{margin:0}
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  .ticker{background:var(--paper);color:var(--ink);font:.85rem/1 "Special Elite",monospace;overflow:hidden;white-space:nowrap}
+  .ticker span{display:inline-block;padding:.65rem 0 .5rem;animation:tick 36s linear infinite}
+  @keyframes tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+
+  .hero img{width:100%;height:clamp(330px,46vw,706px);object-fit:cover;object-position:50% 100%}
+  .motto{background:var(--night);padding:2.5rem 0 4.5rem}
+  .motto .wrap{display:grid;grid-template-columns:1fr auto;gap:1.5rem 3rem;align-items:center}
+  .motto strong{display:block;font:400 clamp(1.5rem,3.6vw,2.5rem)/1.25 "Deadbeats 8",monospace;color:var(--lamp)}
+  .motto p{color:var(--soft);margin-top:.75rem;max-width:36rem}
+  .motto nav{display:grid;gap:.5rem}
+  .motto nav a{font-family:"Deadbeats 8",monospace;font-size:1.25rem;text-decoration:none;color:var(--cream);background:var(--timber);border:2px solid var(--timber-lit);padding:.6rem 1rem}
+  .motto nav a:hover{background:var(--timber-lit)}
+
+  /* Dungeons & Deadbeats */
+  .dd{background:var(--sky);padding:4.5rem 0 5rem}
+  .dd h2{font-size:clamp(2rem,6vw,4rem)}
+  .dd h2 b{font-weight:400;color:var(--lamp)}
+  .dd .intro{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 3rem;margin-top:1.5rem}
+  .dd .hook{font-size:1.35rem;line-height:1.45}
+  .dd .intro p+p{margin-top:1rem}
+  .dd .intro div p{color:#ddd3e2}
+  .cast{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:1.25rem}
+  .cast img{width:100%;height:auto;border:3px solid var(--timber)}
+  .cast h3{font-size:1.25rem;color:var(--lamp);margin:.7rem 0 .25rem}
+  .cast p{font-size:.95rem;line-height:1.45;color:#ddd3e2}
+
+  .chapters{margin-top:4rem;display:grid;grid-template-columns:repeat(6,1fr);gap:2rem 1.25rem}
+  .chapters figure{margin:0;grid-column:span 2}
+  .chapters figure:nth-child(-n+2){grid-column:span 3}
+  .chapters img{width:100%;height:auto;border:3px solid var(--night)}
+  .chapters figcaption{margin-top:.7rem;color:#ddd3e2;font-size:1rem}
+  .chapters h3{font-size:1.5rem;color:var(--cream);margin-bottom:.25rem}
+
+  .how{margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .how h3{font-size:1.5rem;color:var(--window);margin-bottom:.4rem}
+  .status{margin-top:3.5rem;background:var(--paper);color:var(--ink);font-family:"Special Elite",monospace;padding:1.3rem 1.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+  .stamp{border:3px solid var(--stamp);color:var(--stamp);padding:.45rem .8rem .25rem;transform:rotate(-3deg);font-size:1.1rem}
+
+  /* Studio */
+  .studio{padding:5rem 0}
+  .form{background:var(--paper);color:var(--ink);padding:clamp(1.5rem,4vw,3rem);font-family:"Special Elite",monospace;max-width:860px;margin-inline:auto}
+  .form h2{font-size:2.25rem}
+  .form dl{margin:1.5rem 0 0;display:grid;grid-template-columns:13rem 1fr}
+  .form dt,.form dd{margin:0;padding:.9rem 0 .7rem;border-top:1px solid #b9ad90}
+  .form dt{color:var(--ink-soft);padding-right:1.5rem}
+  .form .memo{border-top:2px solid var(--ink);padding-top:1.1rem;margin-top:.6rem;color:var(--ink-soft)}
+
+  footer{border-top:2px solid var(--sky);padding:2rem 0 3rem;color:var(--soft);font-size:.95rem}
+  footer p+p{margin-top:.4rem}
+
+  @media (max-width:860px){
+    .motto .wrap,.dd .intro,.how{grid-template-columns:1fr}
+    .cast{grid-template-columns:repeat(3,1fr)}
+    .chapters figure,.chapters figure:nth-child(-n+2){grid-column:1/-1}
+  }
+  @media (max-width:560px){
+    .cast{grid-template-columns:repeat(2,1fr)}
+    .form dl{grid-template-columns:1fr}
+    .form dt{padding-bottom:0}.form dd{border-top:0;padding-top:.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ticker span{animation:none;padding-left:1.25rem}
+  }
+</style>
+<!-- BOUNDBROOK 1 of 4: styles. Delete all four marked blocks and img/boundbrook/ to take it off the site. -->
+<style>
+  .bb{background:#2b1136;padding-bottom:5rem}
+  .bb .view{width:100%;height:clamp(300px,50vw,760px);object-fit:cover;object-position:0 25%}
+  .bb .words{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 3rem;margin-top:3rem}
+  .bb h2{font:600 clamp(1.7rem,3.8vw,2.6rem)/1.2 "IBM Plex Sans",system-ui,sans-serif;color:#ffd9a8}
+  .bb .words p+p{margin-top:1rem}
+  .bb .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+  .bb figure{margin:0}
+  .bb .shots img{width:100%;height:auto;border:3px solid #a8485c}
+  .bb figcaption{margin-top:.6rem;color:#e9c9cf}
+  .bb .adult{margin-top:2.5rem;background:#f9d9bd;color:#3a1730;border:3px solid #8a3b34;padding:1rem 1.3rem}
+  @media (max-width:860px){.bb .words,.bb .shots{grid-template-columns:1fr}}
+</style>
+<!-- /BOUNDBROOK 1 -->
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><span>KNURL GAMES INTAKE · NOW SERVING № 12 · YOUR TICKET: № 8,675,309 · PLEASE REMAIN SEATED · ADULTS WELCOME · THE DRAGON IS ON BREAK · PLEASE REMAIN SEATED</span></div>
+
+<header>
+  <h1 class="sr">Knurl Games</h1>
+  <div class="hero"><img class="px" src="img/hero.png" width="1100" height="353" alt="A tavern at night under a wooden sign reading Knurl Games. A raccoon with a lute is asleep against a barrel outside."></div>
+  <div class="motto">
+    <div class="wrap">
+      <div>
+        <strong>Crude where it's funny.<br>Kind where it counts.</strong>
+        <p>Games for grown-ups who never stopped playing, built by a nerdy 90s kid and his wife.</p>
+      </div>
+      <nav aria-label="Games">
+        <a href="#deadbeats">Dungeons &amp; Deadbeats</a>
+        <!-- BOUNDBROOK 2 of 4: menu link -->
+        <a href="#boundbrook">Boundbrook</a>
+        <!-- /BOUNDBROOK 2 -->
+        <a href="#studio">The studio</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="dd" id="deadbeats">
+  <div class="wrap">
+    <h2>Dungeons &amp; <b>Deadbeats</b></h2>
+    <div class="intro">
+      <p class="hook">The worst bard in the kingdom. A lute with three chords. A quest he is wildly underqualified for.</p>
+      <div>
+        <p>Fennwick is a raccoon who got thrown out of the Bard's Guild for crimes against melody. He has a flask he calls his manager and a talent for lying his way into things.</p>
+        <p>Then a golden retriever paladin mistakes him for a hero, and the only sane idiot in the room is dragged through every fantasy cliché the kingdom has.</p>
+      </div>
+    </div>
+
+    <ul class="cast">
+      <li><img class="px" src="img/deadbeats/fennwick.png" width="96" height="96" alt="Fennwick, a smug raccoon in a green tunic"><h3>Fennwick</h3><p>Bard. Technically.</p></li>
+      <li><img class="px" src="img/deadbeats/reginald.png" width="96" height="96" alt="Sir Reginald, a golden retriever in armor"><h3>Sir Reginald</h3><p>The real Chosen One. He'll mention it.</p></li>
+      <li><img class="px" src="img/deadbeats/brunhilde.png" width="96" height="96" alt="Brunhilde, an unimpressed warthog with red braids"><h3>Brunhilde</h3><p>Barbarian, forty years in. Calls dungeons "work."</p></li>
+      <li><img class="px" src="img/deadbeats/pip.png" width="96" height="96" alt="Pip, a startled chinchilla in a wizard hat"><h3>Pip</h3><p>Nine-year-old wizard. Do not startle.</p></li>
+      <li><img class="px" src="img/deadbeats/mirabel.png" width="96" height="96" alt="Lady Mirabel, a grey cat in a small crown"><h3>Lady Mirabel</h3><p>Has escaped her own rescue four times.</p></li>
+      <li><img class="px" src="img/deadbeats/vorthrak.png" width="96" height="96" alt="Vorthrak, a red dragon in a Local 451 cap"><h3>Vorthrak</h3><p>Dragon. Local 451. Not outside contracted hours.</p></li>
+    </ul>
+
+    <div class="chapters">
+      <figure><img src="img/deadbeats/ch1.webp" width="1280" height="720" loading="lazy" alt="Fennwick in a red-lit tavern full of bottles and barrels"><figcaption><h3>The Tavern</h3>One bar fight and he's conscripted.</figcaption></figure>
+      <figure><img src="img/deadbeats/ch2.webp" width="1280" height="720" loading="lazy" alt="Fennwick in a dark cabin, seen through an old camcorder overlay"><figcaption><h3>The Grim Forest</h3>A horror film, found on tape. He'd rather it had stayed lost.</figcaption></figure>
+      <figure><img src="img/deadbeats/ch3.webp" width="1280" height="720" loading="lazy" alt="Hamster infantry in a trench beneath airships and a windmill"><figcaption><h3>The Siege of Hamsterdam</h3>A war over a sunflower seed.</figcaption></figure>
+      <figure><img src="img/deadbeats/ch4.webp" width="1280" height="720" loading="lazy" alt="Fennwick sneaking past a sentry beetle in a grand bank lobby"><figcaption><h3>The Great Vault Job</h3>A perfect heist on an empty vault.</figcaption></figure>
+      <figure><img src="img/deadbeats/ch5.webp" width="1280" height="720" loading="lazy" alt="Fennwick outside a moonlit keep, near a strike banner"><figcaption><h3>The Dragon's Keep</h3>The finale, pending negotiations.</figcaption></figure>
+    </div>
+
+    <div class="how">
+      <div><h3>Slam. Strum. Wail.</h3><p>Three chords, all played to the music. On the beat they chain. Off the beat, a string snaps and someone heckles.</p></div>
+      <div><h3>Bosses that sing</h3><p>Every boss is a musical number, and the lyrics are the health bar. Erase the words.</p></div>
+      <div><h3>A party of disasters</h3><p>Everyone takes the quest dead seriously except the one person who's stuck leading it.</p></div>
+    </div>
+
+    <div class="status">
+      <p>2D pixel art. Short, stupid, and sincere.<br>Steam page to follow when the paperwork clears.</p>
+      <span class="stamp">In development</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOUNDBROOK 3 of 4: section -->
+<section class="bb" id="boundbrook">
+  <img class="view px" src="img/boundbrook/title.png" width="440" height="248" loading="lazy" alt="Boundbrook. An empty bench under a cherry tree looks across the water at sunset, with a small town on the hill.">
+  <div class="wrap">
+    <div class="words">
+      <h2>A cozy life sim about a couple whose kink is an ordinary, loving part of their life together.</h2>
+      <div>
+        <p>You're new in town, and you're the courier, which is how you meet everybody. Do your round, court somebody, and take a trip to see the snow. Play it alone, or build a couple with somebody next to you on the couch.</p>
+        <p>What happens at breakfast matters in the evening, and the evening is still there at breakfast. Asking, checking in and looking after each other are how you play. Anyone can stop at any time, and stopping is never a failure.</p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure><img src="img/boundbrook/woods.webp" width="1280" height="720" loading="lazy" alt="A woman on a dirt path through autumn woods"><figcaption>The woods, in autumn</figcaption></figure>
+      <figure><img src="img/boundbrook/brook.webp" width="1280" height="720" loading="lazy" alt="A woman on a stone bridge below a waterfall"><figcaption>The brook the town is named for</figcaption></figure>
+      <figure><img src="img/boundbrook/barn.webp" width="1280" height="720" loading="lazy" alt="Two people sitting together in the hay while a hen walks by"><figcaption>An afternoon in the barn, chaperoned</figcaption></figure>
+    </div>
+    <p class="adult"><strong>For adults.</strong> Suggestive, never explicit. In development, with no date yet.</p>
+  </div>
+</section>
+<!-- /BOUNDBROOK 3 -->
+
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div class="form">
+      <h2>The studio</h2>
+      <dl>
+        <dt>What we make</dt>
+        <dd>Games written for adults: the humor that got you sent out of the living room in 1998, aimed at the things that deserve it.
+        <!-- BOUNDBROOK 4 of 4: studio line -->
+        And, now and then, a gentle one that's about something.
+        <!-- /BOUNDBROOK 4 -->
+        </dd>
+        <dt>Designed, built, broken &amp; fixed by</dt>
+        <dd>Spencer Jameson</dd>
+        <dt>QA Director &amp; Final Authority</dt>
+        <dd>Mika Jameson</dd>
+        <dt>Origin</dt>
+        <dd>A nerdy 90s kid with over 25 years of dev experience and his wife who wanted more games that spoke to them as adults and started building their worlds to get lost in.</dd>
+        <dt>Discipline</dt>
+        <dd>Memorizable worlds. Named collectibles. No tag barrels. Ever.</dd>
+      </dl>
+      <p class="memo">Also on file: Saint Bernard Rescue. The mountain was acquired. Rescues are gig work now. Unscheduled.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="mailto:hello@knurlgames.com">hello@knurlgames.com</a> · Press inquiries: take a ticket.</p>
+    <p>© 2026 Knurl Games. Dungeons &amp; Deadbeats, Fennwick, and all unionized dragons are trademarks of Knurl Games. The llama's backstory is not for sale.</p>
+  </div>
+</footer>
+
+</body>
+</html>
